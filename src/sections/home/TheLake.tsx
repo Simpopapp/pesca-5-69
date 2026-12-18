@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Container } from "@/components/site/Container";
 import { FishIcon } from "@/components/site/FishIcon";
+import { HookDrop } from "@/components/site/HookDrop";
 import { Marquee } from "@/components/site/Marquee";
 import { Reveal } from "@/components/site/Reveal";
 import { Section } from "@/components/site/Section";
@@ -11,7 +12,8 @@ import { SPECIES, SPECIES_NOTE } from "@/content/species";
 export function TheLake() {
   return (
     <Section id="o-lago" tone="paper">
-      <Container>
+      <HookDrop>
+        <Container>
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:col-span-5">
             <Reveal>
@@ -63,6 +65,7 @@ export function TheLake() {
           ))}
         />
       </div>
+      </HookDrop>
     </Section>
   );
 }

@@ -546,3 +546,56 @@
     transform: none !important;
   }
 }
+
+/* ---------------------------------------------------------------- *
+ * project3 — o anzol que puxa a próxima seção, e a cena com som
+ * ---------------------------------------------------------------- */
+
+/* O bloco puxado sobe conforme a linha do anzol desce. */
+.hook-pull {
+  transform: translate3d(0, calc(28px * (1 - var(--hook-pull, 0))), 0);
+  will-change: transform;
+}
+
+/* Vídeo de cena encaixado na moldura, sem distorcer. */
+.ambient-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Indicador de que o som da cena está tocando. */
+.ambient-bars > span {
+  transform-origin: bottom center;
+  animation: ambient-bar 900ms ease-in-out infinite alternate;
+}
+
+.ambient-bars > span:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.ambient-bars > span:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+@keyframes ambient-bar {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hook-pull {
+    transform: none;
+    will-change: auto;
+  }
+
+  .ambient-bars > span {
+    animation: none;
+  }
+}
